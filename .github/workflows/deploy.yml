@@ -41,6 +41,7 @@ jobs:
           external_repository: admin-dituplays/dituplays-prod
           publish_branch: main
           publish_dir: ./dist
+          cname: dituplays.com
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com
           commit_message: "Deploy from dituplays@${{ github.sha }}"
