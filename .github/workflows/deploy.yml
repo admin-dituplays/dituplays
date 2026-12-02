@@ -1,39 +1,46 @@
-name: Deploy to HostPro
+name: Build and publish to dituplays-prod
 
 on:
   push:
     branches:
-      - main  # Виконувати дію при пуші до основної гілки
+      - main
+  workflow_dispatch:   # дозволяє запускати вручну кнопкою в GitHub
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-deploy:
+  build-and-publish:
     runs-on: ubuntu-latest
 
     steps:
-      # Крок 1: Клонувати код з репозиторію
+      # 1. Забираємо код із репозиторію dituplays
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      # Крок 2: Встановити Node.js
+      # 2. Встановлюємо Node.js (з кешем npm для швидкості)
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18 # Замініть на вашу версію Node.js
+          node-version: 20
+          cache: npm
 
-      # Крок 3: Встановити залежності
+      # 3. Встановлюємо залежності за package-lock.json
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      # Крок 4: Виконати збірку (gulp build)
+      # 4. Збираємо сайт (результат потрапляє в ./dist)
       - name: Build project
         run: npm run build
 
-      # Крок 5: Завантажити готові файли на FTP (HostPro)
-      - name: Deploy to FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      # 5. Пушимо вміст ./dist у репозиторій dituplays-prod
+      - name: Publish dist to dituplays-prod
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          server: 194.28.86.125
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: dist/
-          server-dir: public_html/
+          deploy_key: ${{ secrets.PROD_DEPLOY_KEY }}
+          external_repository: admin-dituplays/dituplays-prod
+          publish_branch: main
+          publish_dir: ./dist
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: "Deploy from dituplays@${{ github.sha }}"

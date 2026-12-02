@@ -28,29 +28,63 @@ const primeVideo = (video) => {
   }
 };
 
-const handleFullscreenChange = (mainEl, mainSlider) => {
-  const isFullscreen = !!(
-    document.fullscreenElement ||
-    document.webkitFullscreenElement ||
-    document.mozFullScreenElement ||
-    document.msFullscreenElement
-  );
 
-  if (!isFullscreen) {
-    setTimeout(() => {
-      mainEl.querySelectorAll('video').forEach(video => {
-        video.blur();
-        video.controls = false;
-        requestAnimationFrame(() => { video.controls = true; });
-      });
-
-      mainSlider.update();
-      mainSlider.touchEventsData.isTouched = false;
-      mainSlider.touchEventsData.isMoved = false;
-      mainEl.focus({ preventScroll: true });
-    }, 300);
-  }
+const resetSliderState = (swiper) => {
+  const data = swiper.touchEventsData;
+  data.isTouched = false;
+  data.isMoved = false;
+  data.startMoving = false;
+  swiper.allowClick = true;
+  swiper.allowTouchMove = true;
 };
+
+const recoverSlider = (swiper) => {
+  resetSliderState(swiper);
+  setTimeout(() => {
+    resetSliderState(swiper);
+    swiper.update();
+    swiper.slideTo(swiper.activeIndex, 0, false);
+  }, 350);
+};
+
+const pauseInactiveVideos = (swiper) => {
+  swiper.slides.forEach((slide, index) => {
+    if (index === swiper.activeIndex) return;
+    slide.querySelectorAll('video').forEach(video => {
+      if (!video.paused) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+  });
+};
+
+
+
+
+// const handleFullscreenChange = (mainEl, mainSlider) => {
+//   const isFullscreen = !!(
+//     document.fullscreenElement ||
+//     document.webkitFullscreenElement ||
+//     document.mozFullScreenElement ||
+//     document.msFullscreenElement
+//   );
+
+//   if (!isFullscreen) {
+//     setTimeout(() => {
+//       mainEl.querySelectorAll('video').forEach(video => {
+//         video.blur();
+//         video.controls = false;
+//         requestAnimationFrame(() => { video.controls = true; });
+//       });
+
+//       mainSlider.update();
+//       mainSlider.touchEventsData.isTouched = false;
+//       mainSlider.touchEventsData.isMoved = false;
+//       mainEl.focus({ preventScroll: true });
+//     }, 300);
+//   }
+// };
 
 const initializeProductGallery = () => {
   const galleries = document.querySelectorAll('.product-gallery');
@@ -89,17 +123,9 @@ const initializeProductGallery = () => {
       },
     });
 
-    mainSlider.on('slideChangeTransitionStart', () => {
+    mainSlider.on('slideChange', () => {
       togglePaginationVisibility(mainSlider, paginationEl);
-
-      mainEl.querySelectorAll('.swiper-slide video').forEach(video => {
-        const slide = video.closest('.swiper-slide');
-        const slideIndex = Array.from(mainEl.querySelectorAll('.swiper-slide')).indexOf(slide);
-        if (slideIndex !== mainSlider.activeIndex && !video.paused) {
-          video.pause();
-          video.currentTime = 0;
-        }
-      });
+      pauseInactiveVideos(mainSlider);
     });
 
     mainSlider.on('slideChangeTransitionEnd', () => {
@@ -133,11 +159,16 @@ const initializeProductGallery = () => {
 
     mainEl.querySelectorAll('video').forEach(video => videoObserver.observe(video));
 
-    const onFullscreenChange = () => handleFullscreenChange(mainEl, mainSlider);
-    document.addEventListener('fullscreenchange', onFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-    document.addEventListener('mozfullscreenchange', onFullscreenChange);
-    document.addEventListener('MSFullscreenChange', onFullscreenChange);
+    // iPhone Safari: нативний fullscreen відео.
+    // true (capture) потрібен, бо ці події не спливають вгору, а відео при loop клонуються.
+    const onNativeFullscreen = () => recoverSlider(mainSlider);
+    mainEl.addEventListener('webkitbeginfullscreen', onNativeFullscreen, true);
+    mainEl.addEventListener('webkitendfullscreen', onNativeFullscreen, true);
+
+    // Android, iPad, десктоп: стандартний Fullscreen API
+    const onStandardFullscreen = () => recoverSlider(mainSlider);
+    document.addEventListener('fullscreenchange', onStandardFullscreen);
+    document.addEventListener('webkitfullscreenchange', onStandardFullscreen);
 
     togglePaginationVisibility(mainSlider, paginationEl);
   });
