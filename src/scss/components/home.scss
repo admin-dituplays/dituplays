@@ -161,7 +161,181 @@
   // .catalog__item
   &__item {
   }
+
+  &__unpriced {
+    margin-top: 60px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__subtitle {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 30px;
+  }
+
+  
+  // .catalog__categories
+  &__categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: rem(12);
+
+    margin-top: rem(32);
+    margin-bottom: rem(32);
+
+    @media (min-width: em(600)) {
+      gap: rem(16);
+
+      margin-top: rem(40);
+      margin-bottom: rem(40);
+    }
+
+    @media (min-width: em(1024)) {
+      margin-top: rem(48);
+      margin-bottom: rem(48);
+    }
+  }
+
+  // .catalog__category
+  &__category {
+    min-width: 0;
+  }
 }
+
+
+.category-card {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+  min-width: 0;
+
+  overflow: hidden;
+  border-radius: rem(12);
+
+  color: $textColorLight;
+  text-decoration: none;
+
+  // .category-card__image-container
+  &__image-container {
+    position: relative;
+
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    @media (min-width: em(600)) {
+      aspect-ratio: 16 / 9;
+    }
+
+    // Градієнт поверх фотографії
+    &::after {
+      content: '';
+
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.16) 35%,
+        rgba(0, 0, 0, 0) 75%
+      );
+
+      pointer-events: none;
+    }
+  }
+
+  // .category-card__image
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+  }
+
+  // .category-card__content
+  &__content {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+
+    padding: rem(12);
+
+    @media (min-width: em(600)) {
+      padding: rem(20);
+    }
+
+    @media (min-width: em(1024)) {
+      padding: rem(28);
+    }
+  }
+
+  // .category-card__title
+  &__title {
+    font-size: rem(16);
+    font-weight: 700;
+    line-height: 1.2;
+
+    color: $textColorLight;
+
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 rem(1) rem(4) rgba(0, 0, 0, 0.3);
+
+    @media (min-width: em(600)) {
+      font-size: rem(24);
+    }
+
+    @media (min-width: em(1024)) {
+      font-size: rem(32);
+    }
+  }
+
+  // Hover
+  @media (any-hover: hover) {
+    &:hover {
+      .category-card__image {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  // Keyboard navigation
+  &:focus-visible {
+    outline: rem(2) solid $brandColorGreen;
+    outline-offset: rem(4);
+  }
+
+  // Reduced motion
+  @media (prefers-reduced-motion: reduce) {
+    &__image {
+      transition: none;
+    }
+
+    &:hover {
+      .category-card__image {
+        transform: none;
+      }
+    }
+  }
+}
+
 
 .catalog {
   // .catalog__item
@@ -335,6 +509,213 @@
     }
     &:hover {
       background-color: $selectOptionHoverColor;
+    }
+  }
+}
+
+
+.catalog-info {
+  margin-top: rem(48);
+  margin-bottom: rem(40);
+
+  @media (min-width: $tabletSmall) {
+    margin-top: rem(64);
+    margin-bottom: rem(48);
+  }
+
+  @media (min-width: $desktop) {
+    margin-top: rem(80);
+    margin-bottom: rem(64);
+  }
+
+  // .catalog-info__container
+  &__container {
+  }
+
+  // .catalog-info__content
+  &__content {
+    max-width: rem(960);
+    margin: 0 auto;
+
+    color: $textColorMain;
+
+    p {
+      font-size: rem(16);
+      line-height: 1.7;
+
+      &:not(:last-child) {
+        margin-bottom: rem(16);
+      }
+    }
+
+    a {
+      color: $brandColorGreen;
+      font-weight: 500;
+
+      text-decoration: underline;
+      text-underline-offset: rem(3);
+
+      @media (any-hover: hover) {
+        &:hover {
+          text-decoration: none;
+        }
+      }
+    }
+  }
+
+  // .catalog-info__title
+  &__title {
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: $textColorMain;
+
+    margin-bottom: rem(16);
+
+    &:not(:first-child) {
+      margin-top: rem(28);
+    }
+
+    @media (min-width: $tabletSmall) {
+      font-size: rem(24);
+
+      &:not(:first-child) {
+        margin-top: rem(32);
+      }
+    }
+  }
+}
+
+
+
+.catalog-cta {
+  margin-bottom: rem(40);
+
+  @media (min-width: $tabletSmall) {
+    margin-bottom: rem(64);
+  }
+
+  // .catalog-cta__container
+  &__container {
+  }
+
+  // .catalog-cta__content
+  &__content {
+    padding: rem(28) rem(16);
+
+    border: rem(1) solid $borderColor;
+    border-left: rem(5) solid $brandColorGreen;
+    border-right: rem(5) solid $brandColorGreenAlt;
+    border-radius: rem(12);
+
+    text-align: center;
+
+    @media (min-width: $tabletSmall) {
+      padding: rem(40) rem(32);
+    }
+  }
+
+  // .catalog-cta__title
+  &__title {
+    font-size: rem(22);
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: $textColorMain;
+
+    margin-bottom: rem(12);
+
+    @media (min-width: $tabletSmall) {
+      font-size: rem(28);
+    }
+  }
+
+  // .catalog-cta__text
+  &__text {
+    max-width: rem(640);
+    margin: 0 auto rem(24);
+
+    font-size: rem(16);
+    line-height: 1.6;
+    color: $textColorMain;
+  }
+
+  // .catalog-cta__actions
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: rem(12);
+  }
+
+  // .catalog-cta__button
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: rem(48);
+
+    padding: rem(12) rem(24);
+    border-radius: rem(8);
+
+    font-size: rem(16);
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: $textColorLight;
+    text-align: center;
+
+    transition: background-color 0.3s ease;
+
+    @media (min-width: $tabletSmall) {
+      width: auto;
+    }
+
+    &_call {
+      background-color: $actionCallButtonColor;
+
+      @media (any-hover: hover) {
+        &:hover {
+          background-color: $actionCallButtonColorHover;
+        }
+      }
+    }
+
+    &_tg {
+      background-color: $actionTelegramButtonColor;
+
+      @media (any-hover: hover) {
+        &:hover {
+          background-color: $actionTelegramButtonColorHover;
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: rem(2) solid $brandColorGreen;
+      outline-offset: rem(4);
+    }
+  }
+
+  // .catalog-cta__button-text
+  &__button-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem(8);
+
+    &::before {
+      font-size: rem(18);
+      flex-shrink: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__button {
+      transition: none;
     }
   }
 }

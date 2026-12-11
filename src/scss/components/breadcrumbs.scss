@@ -1,0 +1,127 @@
+
+.breadcrumbs {
+  margin-top: rem(16);
+  margin-bottom: rem(16);
+
+  @media (min-width: $tabletSmall) {
+    margin-top: rem(24);
+    margin-bottom: rem(20);
+  }
+
+  // .breadcrumbs__container
+  &__container {
+  }
+
+  // .breadcrumbs__list
+  &__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: rem(8);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    @media (min-width: $tabletSmall) {
+      gap: rem(12);
+    }
+  }
+
+  // .breadcrumbs__item
+  &__item {
+    display: flex;
+    align-items: center;
+
+    gap: rem(8);
+    min-width: 0;
+
+    font-size: rem(13);
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: $textColorMain;
+
+    @media (min-width: $tabletSmall) {
+      gap: rem(12);
+      font-size: rem(14);
+    }
+
+    // Розділювач між елементами
+    &:not(:first-child)::before {
+      content: '';
+
+      display: block;
+      flex-shrink: 0;
+
+      width: rem(6);
+      height: rem(6);
+
+      border-top: rem(1.5) solid currentColor;
+      border-right: rem(1.5) solid currentColor;
+
+      transform: rotate(45deg);
+      opacity: 0.4;
+    }
+
+    // Поточна сторінка
+    &[aria-current="page"] {
+      font-weight: 600;
+    }
+  }
+
+  // .breadcrumbs__link
+  &__link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: rem(6);
+
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: $brandColorGreen;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+
+    @media (any-hover: hover) {
+      &:hover {
+        color: $brandColorBlack;
+        text-decoration: none;
+      }
+    }
+
+    &:focus-visible {
+      outline: rem(2) solid $brandColorGreen;
+      outline-offset: rem(4);
+      border-radius: rem(2);
+
+      text-decoration: none;
+    }
+  }
+
+  // .breadcrumbs__icon
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+
+    width: rem(16);
+    height: rem(16);
+  }
+
+  // .breadcrumbs__text
+  &__text {
+    display: block;
+    line-height: inherit;
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__link {
+      transition: none;
+    }
+  }
+}

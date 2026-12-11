@@ -1,38 +1,115 @@
 <!DOCTYPE html>
 <html lang="uk">
-<head>
+
+<head> 
   @@include('html/head.html', {
-    "title": "Дитячі Будиночки & Майданчики | DiTu_plays",
-    "description": "Ваші МРІЇ - наша робота | Індивідуальне проєктування | Доставка та монтаж по Україні",
+    "title": "Дерев'яні дитячі майданчики від виробника | DiTu plays",
+    "description": "Дерев'яні дитячі майданчики та ігрові будиночки для дому й бізнесу. Індивідуальне проєктування, виготовлення, доставка та монтаж по Україні.",
     "keywords": "",
     "canonical": "https://www.dituplays.com/"
   })
 
-  <meta property="og:title" content="Дитячі Будиночки & Майданчики | DiTu_plays">
-  <meta property="og:description" content="Ваші МРІЇ - наша робота | Індивідуальне проєктування | Доставка та монтаж по Україні">
+  <meta property="og:title" content="Дерев'яні дитячі майданчики від виробника | DiTu plays">
+  <meta property="og:description" content="Дерев'яні дитячі майданчики та ігрові будиночки для дому й бізнесу. Індивідуальне проєктування, виготовлення, доставка та монтаж по Україні.">
   <meta property="og:image" content="https://www.dituplays.com/img/catalog/budynochok-na-derevi.jpg">
   <meta property="og:image:width" content="640">
   <meta property="og:image:height" content="360">
   <meta property="og:url" content="https://www.dituplays.com/">
   <meta property="og:type" content="website">
-
   <link rel="stylesheet" href="/css/style.min.css">
-
+  
   @@include('html/head-scripts.html', {})
 </head>
 
 <body>
   <div class="wrapper">
+    
     @@include('html/header.html', {})
-    
-    
+
     <main class="main">
-      @@include('html/home.html')  
+      <section class="hero">
+        <div class="hero__container">
+          <h1 class="hero__title"> Дитячі майданчики від DiTu plays </h1>
+          <p class="hero__subtitle"> Створюємо світ гри та щастя! </p>
+        </div>
+      </section>
+
+      <section class="catalog" data-catalog data-catalog-category="all" aria-label="Каталог дитячих майданчиків">
+        <div class="catalog__container">
+
+          @@include('html/catalog-sort.html')
+          
+          <!-- Перші три моделі -->
+          <div class="catalog__items-container" data-catalog-featured></div>
+
+          <!-- Категорії майданчиків -->
+          <div class="catalog__categories">
+            <a href="/pryvatni-maidanchyky/" class="catalog__category category-card">
+              <div class="category-card__image-container">
+                <img src="/img/catalog/pryvatni-dytiachi-maidanchyky.jpg" alt="Дерев'яні дитячі майданчики для приватного будинку" class="category-card__image" loading="lazy" decoding="async">
+              </div>
+              <div class="category-card__content">
+                <h2 class="category-card__title"> Приватні </h2>
+              </div>
+            </a>
+            <a href="/komertsiini-maidanchyky/" class="catalog__category category-card">
+              <div class="category-card__image-container">
+                <img src="/img/catalog/komertsiini-dytiachi-maidanchyky.jpg" alt="Дерев'яні дитячі майданчики для комерційних просторів" class="category-card__image" loading="lazy" decoding="async">
+              </div>
+              <div class="category-card__content">
+                <h2 class="category-card__title"> Комерційні </h2>
+              </div>
+            </a>
+          </div>
+
+          <!-- Решта моделей -->
+          <div class="catalog__items-container" data-catalog-products></div>
+         
+          <!-- Моделі без визначеної ціни -->
+           @@include('html/catalog-unpriced.html')
+        </div>
+      </section>
+
+      <section class="catalog-info" aria-labelledby="catalog-info-title">
+        <div class="catalog-info__container">
+          <div class="catalog-info__content">
+            <h2 class="catalog-info__title" id="catalog-info-title"> Дерев'яні дитячі майданчики від виробника DiTu plays </h2>
+            <p> DiTu plays — виробник дерев'яних дитячих майданчиків, ігрових будиночків та комплексів для активного відпочинку дітей. Ми створюємо ігрові простори, які поєднують природну красу дерева, функціональність та продуманий дизайн. </p>
+            <p> У нашому каталозі представлені дитячі майданчики різних розмірів і конфігурацій: від компактних будиночків для сімейного подвір'я до масштабних ігрових комплексів для комерційних територій. Кожна модель створена для того, щоб заохочувати дітей до руху, спілкування, творчості та ігор на свіжому повітрі. </p>
+            <h2 class="catalog-info__title"> Дитячі майданчики для дому та бізнесу </h2>
+            <p> Наші <a href="/pryvatni-maidanchyky/"> приватні дитячі майданчики </a> допоможуть облаштувати власний ігровий простір біля будинку, на дачі або в саду. Залежно від моделі та комплектації, майданчик може включати ігровий будиночок, гірку, гойдалки, скеледром, сходи та інші елементи для активних ігор. </p>
+            <p> Для ресторанів, готелів, житлових комплексів, баз відпочинку та інших громадських просторів ми пропонуємо <a href="/komertsiini-maidanchyky/"> комерційні дитячі майданчики </a>. Під час проєктування враховуємо особливості території, призначення ігрового простору та умови його експлуатації. </p>
+            <h2 class="catalog-info__title"> Індивідуальне проєктування дитячих майданчиків </h2>
+            <p> Якщо серед готових моделей ви не знайшли ідеального рішення, ми можемо обговорити створення дитячого майданчика за індивідуальним проєктом. Розміри конструкції, розташування ігрових елементів, комплектація та зовнішній вигляд підбираються з урахуванням особливостей вашої ділянки та побажань. </p>
+            <p> Вартість дитячого майданчика залежить від обраної моделі, розмірів, комплектації та особливостей проєкту. Ознайомитися з моделями та доступними цінами можна в каталозі вище. Для індивідуальних рішень вартість розраховується окремо. </p>
+            <h2 class="catalog-info__title"> Виготовлення, доставка та монтаж по Україні </h2>
+            <p> DiTu plays допоможе вам пройти шлях від вибору моделі та обговорення проєкту до виготовлення, доставки й монтажу дитячого майданчика. Ми працюємо із замовниками по всій Україні та створюємо ігрові простори як для сімей, так і для бізнесу. </p>
+            <p> Обирайте готову модель із каталогу або звертайтеся до нас, щоб обговорити створення власного унікального дитячого майданчика. </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-cta" aria-labelledby="catalog-cta-title">
+        <div class="catalog-cta__container">
+          <div class="catalog-cta__content">
+            <h2 class="catalog-cta__title" id="catalog-cta-title"> Створімо майданчик вашої мрії! </h2>
+            <p class="catalog-cta__text"> Сподобалася одна з наших моделей або маєте власну ідею? Розкажіть нам про свої побажання — допоможемо підібрати рішення саме для вас. </p>
+            <div class="catalog-cta__actions">
+              <a href="tel:{{phone}}" class="catalog-cta__button catalog-cta__button_call">
+                <span class="catalog-cta__button-text icon-phone"> Зателефонувати </span>
+              </a>
+              <a href="{{telegram}}" target="_blank" rel="noopener noreferrer" class="catalog-cta__button catalog-cta__button_tg">
+                <span class="catalog-cta__button-text icon-telegram"> Telegram </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
     
     @@include('html/footer.html', {})
   </div>
-
   <!-- @@include('html/assets/cookie-banner.html') -->
   <script type="module" src="/js/app.min.js"></script>
 </body>

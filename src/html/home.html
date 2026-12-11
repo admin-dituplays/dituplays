@@ -41,7 +41,55 @@
       </ul>
     </div>
 
-    <div class="catalog__items-container">
+    <div class="catalog__items-container" data-catalog-featured></div>
+
+     <!-- Категорії майданчиків -->
+    <div class="catalog__categories">
+
+      <a href="/pryvatni-maidanchyky/" class="catalog__category category-card">
+        <div class="category-card__image-container">
+          <img
+            src="/img/categories/private.jpg"
+            alt="Дерев'яні дитячі майданчики для приватного будинку" class="category-card__image"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="category-card__content">
+          <h2 class="category-card__title">
+            Приватні
+          </h2>
+
+          <span class="category-card__arrow" aria-hidden="true">
+            &rarr;
+          </span>
+        </div>
+      </a>
+
+      <a href="/komertsiini-maidanchyky/" class="catalog__category category-card">
+        <div class="category-card__image-container">
+          <img
+            src="/img/categories/commercial.jpg"
+            alt="Дерев'яні дитячі майданчики для комерційних просторів"
+            class="category-card__image"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="category-card__content">
+          <h2 class="category-card__title">
+            Комерційні
+          </h2>
+
+          <span class="category-card__arrow" aria-hidden="true">
+            &rarr;
+          </span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="catalog__items-container" data-catalog-products>
       <!-- <div class="catalog__item catalog-card">
         <a href="/vigvam-dytiachyi-maidanchyk/" class="catalog-card__link">
           <div class="catalog-card__image-container">
@@ -55,7 +103,15 @@
           <span class="catalog-card__price catalog-card__price_old">60 300 ₴</span>
         </div>
       </div> -->
-      
     </div>
+
+    <!-- Моделі без визначеної ціни -->
+      <div class="catalog__unpriced" data-catalog-unpriced-section hidden>
+        <h2 class="catalog__subtitle">
+          Моделі з ціною за запитом
+        </h2>
+
+        <div class="catalog__items-container" data-catalog-unpriced></div>
+      </div>
   </div>
 </section>

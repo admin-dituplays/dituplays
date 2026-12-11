@@ -179,13 +179,17 @@ $desktop: em(1023.98);
 
 
 @import "components/nav";
+@import "components/breadcrumbs";
 
 
 @import "components/home";
+@import "components/catalog-cta";
+@import "components/catalog-info";
 
 
 @import "components/product-page";
 @import "components/content-page";
+@import "components/blog";
 
 
 
@@ -317,3 +321,9 @@ $desktop: em(1023.98);
 }
 
 @import "components/cookie-banner";
+
+
+
+
+
+

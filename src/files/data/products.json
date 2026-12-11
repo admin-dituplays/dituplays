@@ -1,5 +1,31 @@
 [
   {
+    "id": "igrovyj-kompleks-z-dvoma-budynochkamy",
+    "title": "Ігровий комплекс з двома будиночками",
+    "image": "/img/catalog/igrovyj-kompleks-z-dvoma-budynochkamy.jpg",
+    "alt": "Ігровий комплекс з двома будиночками",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "shale",
+    "title": "Шале",
+    "image": "/img/catalog/shale.jpg",
+    "alt": "Шале",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
     "id": "dvopoverhovij-budynochok-z-garazhem",
     "title": "Будиночок з гаражем",
     "image": "/img/catalog/dvopoverhovij-budynochok-z-garazhem.jpg",
@@ -9,7 +35,164 @@
       "currency": "USD",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-z-velykoyu-girkoyu",
+    "title": "Будиночок Спортивний з великою гіркою",
+    "image": "/img/catalog/budynochok-z-velykoyu-girkoyu.jpg",
+    "alt": "Будиночок Спортивний з великою гіркою",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-z-gamakom",
+    "title": "Будиночок з гамаком",
+    "image": "/img/catalog/budynochok-z-gamakom.jpg",
+    "alt": "Будиночок з гамаком",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-kompaktnyj",
+    "title": "Будиночок Компактний",
+    "image": "/img/catalog/budynochok-kompaktnyj.jpg",
+    "alt": "Будиночок Компактний",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "bungalo",
+    "title": "Бунгало",
+    "image": "/img/catalog/bungalo.jpg",
+    "alt": "Бунгало",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "korablyk",
+    "title": "Кораблик",
+    "image": "/img/catalog/korablyk.jpg",
+    "alt": "Кораблик",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-zi-skeledromom",
+    "title": "Будиночок зі скеледромом",
+    "image": "/img/catalog/budynochok-zi-skeledromom.jpg",
+    "alt": "Будиночок зі скеледромом",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-vidkrytyj",
+    "title": "Будиночок Відкритий",
+    "image": "/img/catalog/budynochok-vidkrytyj.jpg",
+    "alt": "Будиночок Відкритий",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-z-dvoma-girkamy",
+    "title": "Будиночок з двома гірками",
+    "image": "/img/catalog/budynochok-z-dvoma-girkamy.jpg",
+    "alt": "Будиночок з двома гірками",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-sportyvnyj-z-dvoma-girkamy",
+    "title": "Будиночок Спортивний з двома гірками",
+    "image": "/img/catalog/budynochok-sportyvnyj-z-dvoma-girkamy.jpg",
+    "alt": "Будиночок Спортивний з двома гірками",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-sportyvnyj-z-balkonom-i-sitkoyu",
+    "title": "Будиночок Спортивний з балконом і сіткою",
+    "image": "/img/catalog/budynochok-sportyvnyj-z-balkonom-i-sitkoyu.jpg",
+    "alt": "Будиночок Спортивний з балконом і сіткою",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-igrovyj-zi-spiralnoyu-girkoyu",
+    "title": "Будиночок Ігровий зі спіральною гіркою",
+    "image": "/img/catalog/budynochok-igrovyj-zi-spiralnoyu-girkoyu.jpg",
+    "alt": "Будиночок Ігровий зі спіральною гіркою",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
+  },
+  {
+    "id": "budynochok-igrovyj-z-balkonom-i-sitkoyu",
+    "title": "Будиночок Ігровий з балконом і сіткою",
+    "image": "/img/catalog/budynochok-igrovyj-z-balkonom-i-sitkoyu.jpg",
+    "alt": "Будиночок Ігровий з балконом і сіткою",
+    "price": {
+      "value": null,
+      "currency": "UAH",
+      "discountedValue": null,
+      "discountBadgeText": null
+    },
+    "categories": ["private"]
   },
   {
     "id": "budynochok-z-krytoyu-terasoyu",
@@ -21,7 +204,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "vigvam-dytiachyi-maidanchyk",
@@ -33,7 +217,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "budynochok-sportyvnyi",
@@ -45,7 +230,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "kazkovyi-budynochok",
@@ -57,7 +243,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "budynochok-na-derevi",
@@ -69,7 +256,8 @@
       "currency": "USD",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "zatyshnyi-budynochok",
@@ -81,7 +269,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "khyzha-pryhod",
@@ -93,7 +282,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private", "commercial"]
   },
   {
     "id": "korabel",
@@ -105,7 +295,8 @@
       "currency": "USD",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "budynochok-ihrovyi",
@@ -117,7 +308,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "pavuk-dytiachyi-maidanchyk",
@@ -129,7 +321,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["commercial"]
   },
   {
     "id": "derevne-misto",
@@ -141,7 +334,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["commercial"]
   },
   {
     "id": "kubyk-sportyvnyi-dytiachyi-maidanchyk",
@@ -153,7 +347,8 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private"]
   },
   {
     "id": "mashynka",
@@ -165,6 +360,7 @@
       "currency": "UAH",
       "discountedValue": null,
       "discountBadgeText": null
-    }
+    },
+    "categories": ["private", "commercial"]
   }
 ]
